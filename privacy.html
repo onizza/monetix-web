@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monetix Privacy Policy (EN / TH) — Praxis AI Labs</title>
+  <meta name="description" content="Official v1.4.2 Privacy Policy and Thailand PDPA disclosure for Monetix: Budget & Debt Planner by Praxis AI Labs. 100% offline local SQLite vault, zero bank linking, zero ads." />
+  <link rel="canonical" href="https://onizza.github.io/monetix-web/privacy.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/app-icon.png" />
+
+  <meta property="og:title" content="Monetix Privacy Policy (EN / TH) — Praxis AI Labs" />
+  <meta property="og:description" content="Offline-first privacy and PDPA disclosures for Monetix v1.4.2 (Android & Windows 10/11). Local SQLite WAL vault, zero bank credentials, zero ad trackers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onizza.github.io/monetix-web/privacy.html" />
+  <meta property="og:image" content="https://onizza.github.io/monetix-web/assets/og-card.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Monetix Privacy Policy (EN / TH) — Praxis AI Labs" />
+  <meta name="twitter:description" content="Official v1.4.2 offline-first privacy and PDPA disclosures for Monetix: Budget & Debt Planner." />
+  <meta name="twitter:image" content="https://onizza.github.io/monetix-web/assets/og-card.png" />
+
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var savedTheme = localStorage.getItem('monetix_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          root.setAttribute('data-theme', savedTheme);
+        }
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').trim().toLowerCase();
+        var hash = (window.location.hash || '').trim().toLowerCase();
+        var lang = 'en';
+        if (qLang === 'th' || qLang === 'en') {
+          lang = qLang;
+        } else if (hash === '#th') {
+          lang = 'th';
+        } else if (hash === '#en') {
+          lang = 'en';
+        } else {
+          var savedLang = (localStorage.getItem('monetix_lang') || '').trim().toLowerCase();
+          if (savedLang === 'th' || savedLang === 'en') {
+            lang = savedLang;
+          }
+        }
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="./" aria-label="Monetix Home">
+        <img class="brand-icon" src="./assets/app-icon.png" alt="Monetix app icon" width="34" height="34" />
+        <span class="brand-meta">
+          <span>Monetix</span>
+          <span class="brand-sub">v1.4.2 &middot; Privacy Policy</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Privacy policy navigation">
+        <a href="./">
+          <span class="lang-en">Home</span>
+          <span class="lang-th">หน้าหลัก</span>
+        </a>
+        <a href="#en">English (#en)</a>
+        <a href="#th">ภาษาไทย (#th)</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch interface language between English and Thai">
+          <span>EN / TH</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="nav-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="privacy-page">
+    <div class="container">
+      <div class="policy-hero">
+        <span class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>MONETIX (PRAXIS-WEALTH) &middot; v1.4.2</span>
+        </span>
+        <h1>Monetix Privacy Policy &amp; PDPA Disclosure</h1>
+        <p class="section-sub">
+          Official offline-first privacy and Thailand PDPA disclosure for <strong>Monetix: Budget &amp; Debt Planner</strong> on Android and Windows 10/11.
+        </p>
+        <div class="policy-meta">
+          <span class="meta-chip">Developer: Praxis AI Labs</span>
+          <span class="meta-chip">Android: com.praxiswealth.monetix</span>
+          <span class="meta-chip">Microsoft Store: 9N0VSNBC2WC4</span>
+          <span class="meta-chip">Effective: January 1, 2027 (1 มกราคม 2570)</span>
+        </div>
+      </div>
+
+      <div class="anchor-pills">
+        <a class="anchor-pill" href="#en">English Policy (#en)</a>
+        <a class="anchor-pill" href="#th">นโยบายภาษาไทย (#th)</a>
+        <a class="anchor-pill" href="./">
+          <span class="lang-en">Back to Monetix Home</span>
+          <span class="lang-th">กลับหน้าหลัก Monetix</span>
+        </a>
+      </div>
+
+      <div class="policy-stack">
+        <article class="policy-card" id="en">
+          <h2>English &mdash; Privacy &amp; Data Protection Policy (v1.4.2)</h2>
+          <div class="callout healthy">
+            <p><strong>Offline-First Guarantee:</strong> Monetix operates as a 100% offline local financial vault (<code>IsCloudSyncEnabled = false</code>). Praxis AI Labs does not collect, sell, rent, profile, or transmit your personal financial records, transactions, debt balances, assets, savings goals, or receipt thumbnails to any developer-operated server.</p>
+          </div>
+
+          <h3>1. Local On-Device Storage (SQLite WAL Vault)</h3>
+          <p>All budgets, 4-pocket balances, cashflow transactions, debt payoff simulations, manual asset holdings, sinking funds, and optional 4-digit PIN hashes (PBKDF2-SHA256) are stored strictly on your device inside Monetix's private sandboxed SQLite WAL database (<code>monetix_vault.db3</code>). On Android, Auto Backup is explicitly disabled (<code>android:allowBackup="false"</code>) to prevent unintended cloud copies of your financial vault.</p>
+
+          <h3>2. Bank Slip &amp; Receipt OCR (On-Device First &amp; PDPA Opt-In)</h3>
+          <ul>
+            <li><strong>OS Photo Picker Only:</strong> Monetix uses the native OS Photo Picker (<code>MediaPicker</code>) so you grant one-time access solely to the exact image(s) you choose. Monetix never requests restricted permissions such as <code>READ_MEDIA_IMAGES</code>, <code>READ_SMS</code>, or <code>READ_CONTACTS</code>.</li>
+            <li><strong>On-Device OCR Primary:</strong> Slip text extraction runs locally on your device via Android MLKit Text Recognition or Apple Vision. Compressed receipt thumbnails remain solely inside your device's private app storage.</li>
+            <li><strong>Optional BYOK Gemini Vision / Educational Summaries:</strong> Cloud AI processing is strictly <strong>disabled by default</strong>. Only if you manually enter your own Google Gemini API key and explicitly enable opt-in consent will Monetix send a request directly from your device to Google's Gemini API. Praxis AI Labs never sees, logs, or retains your API key or prompts.</li>
+          </ul>
+
+          <h3>3. Tap-Time Permissions (Microphone &amp; Local Notifications)</h3>
+          <ul>
+            <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Requested strictly when you tap the Voice Quick Capture microphone button to transcribe short expense phrases. Audio is never recorded, uploaded, or stored by Praxis AI Labs.</li>
+            <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Requested strictly if you toggle on local payday or bill due-date reminders. All reminders are scheduled locally on your device without declaring restricted exact-alarm permissions.</li>
+          </ul>
+
+          <h3>4. Monetix Pro In-App Purchases &amp; Store Billing</h3>
+          <p>Optional upgrades (<code>monetix_pro_lifetime</code> durable one-time unlock and <code>monetix_pro_annual</code> annual subscription) and explicit user-triggered Restore Purchases are processed exclusively through <strong>Google Play Billing (v8)</strong> on Android, <strong>Microsoft Store (<code>StoreContext</code>)</strong> on Windows 10/11, or the <strong>Apple App Store</strong> on Apple platforms. Monetix does not access, process, or store credit card or payment account numbers.</p>
+
+          <h3>5. Data Deletion, Portability &amp; Local .zip Backup</h3>
+          <p>You maintain complete ownership and control of your local data at all times:</p>
+          <ul>
+            <li>Export or restore integrity-checked local <code>.zip</code> backups (validated with read-only SQLite <code>PRAGMA integrity_check</code> and 7-table schema verification before overwriting the active vault).</li>
+            <li>Wipe all local financial entries at any time via the 2-step confirmed <strong>Settings &rarr; Start Fresh (Clear Sample Data)</strong> action.</li>
+            <li>Uninstall Monetix to permanently delete <code>monetix_vault.db3</code>, local PIN hashes, and cached receipt thumbnails from your device.</li>
+          </ul>
+
+          <h3>6. Children's Privacy</h3>
+          <p>Monetix is a household budgeting and personal debt-planning utility intended for adults and is not directed to children under 13. Because Monetix collects no personal data on developer servers, we do not knowingly collect information from children.</p>
+
+          <div class="callout warn">
+            <p><strong>Educational Non-Advisory Disclaimer:</strong> Monetix provides deterministic personal budgeting math and general educational summaries solely from user-entered figures. Monetix does not connect to bank accounts, transfer funds, originate credit, broker securities, or provide licensed financial, investment, or tax advice under BOT, SEC, or store financial-services regulations.</p>
+          </div>
+
+          <h3>7. Contact &amp; Privacy Inquiries</h3>
+          <p>For privacy questions, PDPA inquiries, or support regarding Monetix (<code>praxis-wealth</code>):<br />
+          <strong>Praxis AI Labs</strong> &mdash; Email: <a href="mailto:contact.praxisailabs@gmail.com">contact.praxisailabs@gmail.com</a></p>
+        </article>
+
+        <article class="policy-card" id="th">
+          <h2>ภาษาไทย &mdash; นโยบายความเป็นส่วนตัวและคุ้มครองข้อมูลส่วนบุคคล (PDPA &middot; v1.4.2)</h2>
+          <div class="callout healthy">
+            <p><strong>หลักการทำงานแบบออฟไลน์ 100%:</strong> แอป Monetix ทำงานเป็นคลังข้อมูลการเงินส่วนตัวในเครื่อง (Offline-First Vault, <code>IsCloudSyncEnabled = false</code>) โดย Praxis AI Labs ไม่เก็บ ไม่ขาย ไม่ติดตาม และไม่ส่งข้อมูลธุรกรรม บัญชีหนี้สิน สินทรัพย์ เป้าหมาย หรือภาพสลิปของคุณไปยังเซิร์ฟเวอร์ของผู้พัฒนา</p>
+          </div>
+
+          <h3>1. การจัดเก็บข้อมูลเฉพาะในอุปกรณ์ (Local SQLite WAL Vault)</h3>
+          <p>ข้อมูลกระเป๋าเงิน 4 ใบ รายรับ-รายจ่าย แผนปลดหนี้ สินทรัพย์ที่บันทึกเอง กองทุนรายจ่ายอนาคต และรหัส PIN 4 หลัก (เข้ารหัส PBKDF2-SHA256) ถูกจัดเก็บเฉพาะในพื้นที่ส่วนตัวของแอป (<code>monetix_vault.db3</code>) บนเครื่องของคุณเท่านั้น โดยบน Android ปิดระบบสำรองข้อมูลคลาวด์อัตโนมัติ (<code>android:allowBackup="false"</code>) เพื่อป้องกันการคัดลอกข้อมูลออกนอกเครื่องโดยไม่ได้ตั้งใจ</p>
+
+          <h3>2. การอ่านสลิปโอนเงินและการปฏิบัติตาม PDPA</h3>
+          <ul>
+            <li><strong>ใช้ตัวเลือกรูปภาพของระบบเท่านั้น (OS Photo Picker):</strong> แอปเข้าถึงเฉพาะภาพสลิปที่คุณกดเลือกแต่ละครั้ง ไม่ขอสิทธิ์ต้องห้าม เช่น <code>READ_MEDIA_IMAGES</code>, <code>READ_SMS</code> หรือ <code>READ_CONTACTS</code></li>
+            <li><strong>ประมวลผล OCR บนเครื่องเป็นหลัก:</strong> การอ่านข้อความจากสลิปทำงานแบบออฟไลน์บนอุปกรณ์ด้วย Android MLKit Text Recognition หรือ Apple Vision และเก็บภาพย่อไว้ในพื้นที่ส่วนตัวของแอปเท่านั้น</li>
+            <li><strong>ตัวเลือก BYOK Gemini AI (Opt-In):</strong> ปิดเป็นค่าเริ่มต้น ระบบจะส่งคำขอไปยัง Google Gemini API โดยตรงจากเครื่องของคุณเฉพาะกรณีที่คุณกรอก API Key ของตนเองและกดเปิดอนุญาตด้วยตนเองเท่านั้น โดยผู้พัฒนาไม่สามารถมองเห็น บันทึก หรือเข้าถึงคีย์และข้อมูลของคุณได้</li>
+          </ul>
+
+          <h3>3. สิทธิ์ที่ขอเฉพาะเมื่อกดใช้งาน</h3>
+          <ul>
+            <li><strong>ไมโครโฟน (<code>RECORD_AUDIO</code>):</strong> ขอสิทธิ์เฉพาะเมื่อคุณกดปุ่มไมโครโฟนเพื่อจดรายการด้วยเสียง ไม่มีการบันทึก อัปโหลด หรือจัดเก็บไฟล์เสียงโดยผู้พัฒนา</li>
+            <li><strong>การแจ้งเตือน (<code>POST_NOTIFICATIONS</code>):</strong> ขอสิทธิ์เฉพาะเมื่อคุณเปิดใช้งานแจ้งเตือนวันรับรายได้หรือวันครบกำหนดชำระบิล โดยตั้งเวลาแจ้งเตือนภายในเครื่องของคุณโดยไม่ขอสิทธิ์ปลุกแบบจำกัด</li>
+          </ul>
+
+          <h3>4. การซื้อภายในแอป (Monetix Pro) ผ่านระบบ Store ทางการ</h3>
+          <p>การอัปเกรดเสริม (<code>monetix_pro_lifetime</code> แบบซื้อขาด และ <code>monetix_pro_annual</code> แบบรายปี) และการกู้คืนสิทธิ์การซื้อดำเนินการผ่าน <strong>Google Play Billing (v8)</strong> บน Android, <strong>Microsoft Store (<code>StoreContext</code>)</strong> บน Windows 10/11 หรือ <strong>Apple App Store</strong> บนอุปกรณ์ Apple โดยตรง แอปไม่เข้าถึง ประมวลผล หรือเก็บหมายเลขบัตรเครดิตหรือข้อมูลการชำระเงิน</p>
+
+          <h3>5. สิทธิในการลบข้อมูลและการสำรองไฟล์ .zip</h3>
+          <ul>
+            <li>ส่งออกและกู้คืนไฟล์สำรอง <code>.zip</code> ภายในเครื่องได้ทุกเมื่อ (พร้อมตรวจสอบความสมบูรณ์ <code>PRAGMA integrity_check</code> และโครงสร้างครบ 7 ตารางก่อนเขียนทับคลังข้อมูลหลัก)</li>
+            <li>ล้างข้อมูลทางการเงินทั้งหมดในเครื่องแบบยืนยัน 2 ขั้นตอนได้ทันทีผ่านเมนู <strong>ตั้งค่า &rarr; เริ่มต้นใหม่ (ล้างข้อมูลตัวอย่าง)</strong></li>
+            <li>ถอนการติดตั้งแอปเพื่อลบไฟล์ <code>monetix_vault.db3</code> รหัส PIN และภาพสลิปทั้งหมดออกจากอุปกรณ์อย่างถาวร</li>
+          </ul>
+
+          <h3>6. การคุ้มครองข้อมูลของผู้เยาว์</h3>
+          <p>Monetix เป็นเครื่องมือวางแผนงบประมาณครัวเรือนและแผนปลดหนี้ส่วนบุคคลสำหรับผู้ใหญ่ มิได้ออกแบบสำหรับเด็กอายุต่ำกว่า 13 ปี และเนื่องจากแอปไม่เก็บข้อมูลส่วนบุคคลบนเซิร์ฟเวอร์ของผู้พัฒนา จึงไม่มีการจัดเก็บข้อมูลของผู้เยาว์แต่อย่างใด</p>
+
+          <div class="callout warn">
+            <p><strong>ข้อจำกัดความรับผิดเพื่อการศึกษา:</strong> Monetix ให้บริการคำนวณงบประมาณส่วนบุคคลและสรุปข้อมูลเพื่อการศึกษาจากตัวเลขที่ผู้ใช้บันทึกด้วยตนเองเท่านั้น มิใช่บริการเชื่อมต่อบัญชีธนาคาร โอนเงิน จัดหาเงินทุน นายหน้าซื้อขายหลักทรัพย์ หรือคำแนะนำทางการเงิน การลงทุน และภาษีภายใต้การกำกับดูแลของ ธปท. หรือ ก.ล.ต.</p>
+          </div>
+
+          <h3>7. ช่องทางติดต่อผู้พัฒนา</h3>
+          <p>สำหรับการสอบถามด้านความเป็นส่วนตัว สิทธิตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) หรือการช่วยเหลือสำหรับ Monetix (<code>praxis-wealth</code>):<br />
+          <strong>Praxis AI Labs</strong> &mdash; อีเมล: <a href="mailto:contact.praxisailabs@gmail.com">contact.praxisailabs@gmail.com</a></p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2027 Praxis AI Labs &middot; Monetix (praxis-wealth)</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://play.google.com/store/apps/details?id=com.praxiswealth.monetix" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="https://apps.microsoft.com/detail/9N0VSNBC2WC4" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:contact.praxisailabs@gmail.com">contact.praxisailabs@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monetix: Budget &amp; Debt Planner — Offline-First Personal Finance</title>
+  <meta name="description" content="Know your real Safe-to-Spend today, auto-split every paycheck across 4 pockets, and compare Snowball vs. Avalanche debt payoff timelines in a 100% offline SQLite vault with zero bank linking and zero ads." />
+  <link rel="canonical" href="https://onizza.github.io/monetix-web/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/app-icon.png" />
+
+  <meta property="og:title" content="Monetix: Budget &amp; Debt Planner — Offline-First Personal Finance" />
+  <meta property="og:description" content="Real Safe-to-Spend Today, 4-Pocket Payday Auto-Split, Snowball vs. Avalanche Debt Crusher, and Net Worth Emergency Shield in a 100% offline SQLite vault. Zero bank linking, zero ads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onizza.github.io/monetix-web/" />
+  <meta property="og:image" content="https://onizza.github.io/monetix-web/assets/og-card.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Monetix: Budget &amp; Debt Planner — Offline-First Personal Finance" />
+  <meta name="twitter:description" content="100% offline personal budget, 4-pocket payday auto-split, and debt payoff planner for Android and Windows 10/11. Zero bank login, zero ads." />
+  <meta name="twitter:image" content="https://onizza.github.io/monetix-web/assets/og-card.png" />
+
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var savedTheme = localStorage.getItem('monetix_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          root.setAttribute('data-theme', savedTheme);
+        }
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').trim().toLowerCase();
+        var hash = (window.location.hash || '').trim().toLowerCase();
+        var lang = 'en';
+        if (qLang === 'th' || qLang === 'en') {
+          lang = qLang;
+        } else if (hash === '#th') {
+          lang = 'th';
+        } else if (hash === '#en') {
+          lang = 'en';
+        } else {
+          var savedLang = (localStorage.getItem('monetix_lang') || '').trim().toLowerCase();
+          if (savedLang === 'th' || savedLang === 'en') {
+            lang = savedLang;
+          }
+        }
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Monetix: Budget & Debt Planner",
+    "softwareVersion": "1.4.2",
+    "operatingSystem": "Android, Windows 10, Windows 11",
+    "applicationCategory": "FinanceApplication",
+    "url": "https://onizza.github.io/monetix-web/",
+    "image": "https://onizza.github.io/monetix-web/assets/og-card.png",
+    "description": "100% offline-first personal budgeting, 4-pocket payday auto-split, user-entered debt payoff planner, and manual net worth vault with zero bank linking and zero ads.",
+    "author": {
+      "@type": "Organization",
+      "name": "Praxis AI Labs",
+      "email": "contact.praxisailabs@gmail.com"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Monetix Core Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Monetix Pro Annual (Founder)",
+        "price": "14.99",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Monetix Pro Lifetime (Founder Recommended)",
+        "price": "34.99",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Monetix Home">
+        <img class="brand-icon" src="./assets/app-icon.png" alt="Monetix app icon" width="34" height="34" />
+        <span class="brand-meta">
+          <span>Monetix</span>
+          <span class="brand-sub">v1.4.2 &middot; Praxis AI Labs</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#features">
+          <span class="lang-en">Features</span>
+          <span class="lang-th">ฟีเจอร์</span>
+        </a>
+        <a href="#pricing">
+          <span class="lang-en">Pricing</span>
+          <span class="lang-th">ราคา</span>
+        </a>
+        <a href="#faq">
+          <span class="lang-en">FAQ</span>
+          <span class="lang-th">คำถามที่พบบ่อย</span>
+        </a>
+        <a href="#privacy">
+          <span class="lang-en">Privacy</span>
+          <span class="lang-th">ความเป็นส่วนตัว</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch interface language between English and Thai">
+          <span>EN / TH</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <a class="nav-cta" href="#download">
+          <span class="lang-en">Download</span>
+          <span class="lang-th">ดาวน์โหลด</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="nav-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-content" id="download">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="lang-en">v1.4.2 &middot; Offline-First Personal Finance</span>
+            <span class="lang-th">v1.4.2 &middot; ศูนย์จัดการการเงินออฟไลน์ 100%</span>
+          </div>
+
+          <h1>
+            <span class="lang-en">Know Your Real Safe-to-Spend Today. Crush Debt Without Linking a Bank.</span>
+            <span class="lang-th">รู้ยอดใช้ได้จริงวันนี้ แบ่งเงิน 4 กระเป๋า ปลดหนี้เป็นระบบ ไม่ต้องผูกบัญชีธนาคาร</span>
+          </h1>
+
+          <p class="hero-sub">
+            <span class="lang-en">An executive offline SQLite vault for Android and Windows 10/11. Auto-split every paycheck across 4 pockets, simulate Snowball vs. Avalanche debt payoff, and track net worth with zero ads and a One-Time Founder option.</span>
+            <span class="lang-th">คลังข้อมูลการเงินส่วนบุคคลแบบ SQLite ออฟไลน์สำหรับ Android และ Windows 10/11 แบ่งรายรับอัตโนมัติลง 4 กระเป๋า จำลองแผนปลดหนี้ Snowball เทียบ Avalanche และติดตามความมั่งคั่งสุทธิแบบไม่มีโฆษณา พร้อมตัวเลือกซื้อขาด Founder</span>
+          </p>
+
+          <div class="store-buttons">
+            <a class="btn-store btn-primary" href="https://play.google.com/store/apps/details?id=com.praxiswealth.monetix" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span class="btn-text-stack">
+                <span class="btn-kicker lang-en">Get it on</span>
+                <span class="btn-kicker lang-th">ดาวน์โหลดบน</span>
+                <span>Google Play</span>
+              </span>
+            </a>
+
+            <a class="btn-store" href="https://apps.microsoft.com/detail/9N0VSNBC2WC4" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="1"></rect>
+                <rect x="13" y="3" width="8" height="8" rx="1"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="1"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="1"></rect>
+              </svg>
+              <span class="btn-text-stack">
+                <span class="btn-kicker lang-en">Download from</span>
+                <span class="btn-kicker lang-th">ดาวน์โหลดบน</span>
+                <span>Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="trust-strip" aria-label="Core privacy and platform guarantees">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <span class="lang-en">Zero Bank Linking</span>
+            <span class="lang-th">ไม่ต้องผูกบัญชีธนาคาร</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M4.93 4.93l14.14 14.14"></path>
+            </svg>
+            <span class="lang-en">Zero Ads &amp; Trackers</span>
+            <span class="lang-th">ไม่มีโฆษณาและตัวติดตาม</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+            <span class="lang-en">7 Languages &amp; 7 Currencies</span>
+            <span class="lang-th">7 ภาษา และ 7 สกุลเงิน</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="14" height="10" rx="1.5"></rect>
+              <path d="M6 18h6"></path>
+              <rect x="17" y="9" width="5" height="9" rx="1"></rect>
+            </svg>
+            <span class="lang-en">Android &amp; Windows 10/11</span>
+            <span class="lang-th">Android และ Windows 10/11</span>
+          </div>
+        </div>
+
+        <div class="showcase" aria-label="Product screenshots">
+          <div class="showcase-controls">
+            <div class="platform-tabs" role="tablist" aria-label="Platform preview">
+              <button type="button" class="platform-tab is-active" data-platform="desktop" role="tab" aria-selected="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <path d="M8 21h8M12 17v4"></path>
+                </svg>
+                <span class="lang-en">Windows Desktop</span>
+                <span class="lang-th">เดสก์ท็อป Windows</span>
+              </button>
+              <button type="button" class="platform-tab" data-platform="mobile" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+                <span class="lang-en">Android Mobile</span>
+                <span class="lang-th">มือถือ Android</span>
+              </button>
+            </div>
+
+            <div class="slide-pills" role="tablist" aria-label="Feature screens">
+              <button type="button" class="slide-pill is-active" data-slide="0" aria-selected="true">
+                <span class="lang-en">Overview</span>
+                <span class="lang-th">ภาพรวม</span>
+              </button>
+              <button type="button" class="slide-pill" data-slide="1" aria-selected="false">
+                <span class="lang-en">4-Pocket Split</span>
+                <span class="lang-th">แบ่ง 4 กระเป๋า</span>
+              </button>
+              <button type="button" class="slide-pill" data-slide="2" aria-selected="false">
+                <span class="lang-en">Debt Crusher</span>
+                <span class="lang-th">แผนปลดหนี้</span>
+              </button>
+              <button type="button" class="slide-pill" data-slide="3" aria-selected="false">
+                <span class="lang-en">Net Worth</span>
+                <span class="lang-th">ความมั่งคั่ง</span>
+              </button>
+              <button type="button" class="slide-pill" data-slide="4" aria-selected="false">
+                <span class="lang-en">Vault &amp; OCR</span>
+                <span class="lang-th">คลังและ OCR</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-frame">
+            <img
+              id="showcase-img"
+              src="assets/desktop-overview.webp"
+              alt="Monetix Windows desktop Overview dashboard showing Real Safe-to-Spend Today, Net Worth, and Emergency Shield"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <div class="showcase-caption">
+            <p id="showcase-caption-en" class="lang-en">Overview Command Center: Real Safe-to-Spend Today, Net Worth telemetry, Emergency Shield, and instant Quick Capture.</p>
+            <p id="showcase-caption-th" class="lang-th">ศูนย์ควบคุมภาพรวม: แสดงยอดใช้ได้จริงวันนี้ ความมั่งคั่งสุทธิ เกราะเงินสำรองฉุกเฉิน และบันทึกด่วนในคลิกเดียว</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">
+            <span class="lang-en">BUILT FOR DETERMINISTIC CLARITY</span>
+            <span class="lang-th">ออกแบบเพื่อความแม่นยำและเป็นระบบ</span>
+          </span>
+          <h2>
+            <span class="lang-en">Six core engines inside one private local vault</span>
+            <span class="lang-th">6 กลไกหลักในคลังข้อมูลส่วนตัวออฟไลน์หนึ่งเดียว</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-en">Every calculation runs locally using exact decimal math with zero floating-point drift, zero forced login walls, and full localization across 7 languages.</span>
+            <span class="lang-th">ทุกการคำนวณทำงานบนเครื่องด้วยทศนิยมแม่นยำระดับสตางค์ ไม่บังคับสมัครสมาชิก และรองรับครบ 7 ภาษาทั่วโลก</span>
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="icon-badge healthy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Safe-to-Spend &amp; Bills Radar</span>
+              <span class="lang-th">งบใช้ได้จริงวันนี้และเรดาร์บิล</span>
+            </h3>
+            <p>
+              <span class="lang-en">Deducts upcoming monthly bills and daily sinking-fund reserves automatically so you always know what is truly safe to spend today, with 1-tap Daily Surplus Sweep to your wishlist goal.</span>
+              <span class="lang-th">หักเงินกันสำรองสำหรับบิลรายเดือนและกองทุนรายจ่ายอนาคตให้อัตโนมัติ พร้อมปุ่มปัดเศษเงินเหลือประจำวันเข้าเป้าหมายได้ในแตะเดียว</span>
+            </p>
+            <span class="card-tag">
+              <span class="lang-en">Daily Surplus Sweep &middot; Real-Time Reserves</span>
+              <span class="lang-th">ปัดเศษเงินเหลืออัตโนมัติ &middot; เรดาร์บิลล่วงหน้า</span>
+            </span>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+                <rect x="13" y="3" width="8" height="8" rx="1.5"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="1.5"></rect>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">4-Pocket Payday Auto-Split</span>
+              <span class="lang-th">แบ่งรายได้เข้า 4 กระเป๋าอัตโนมัติ</span>
+            </h3>
+            <p>
+              <span class="lang-en">Route Monthly, Bi-Weekly, Weekly, or Daily income across Fixed Bills, Savings Goals, Emergency Fund, and Flexible Spend using 50/20/10/20, 40/30/15/15 Hustle, or custom 100% weights with 1-tap Undo rollback.</span>
+              <span class="lang-th">รองรับรายได้รายเดือน รายปักษ์ รายสัปดาห์ และรายวัน จัดสรรเข้า 4 กระเป๋าด้วยสูตรสำเร็จหรือกำหนดสัดส่วนเองครบ 100% พร้อมปุ่ม Undo คืนยอดครบทุกกระเป๋า</span>
+            </p>
+            <span class="card-tag">
+              <span class="lang-en">Exact Decimal Conservation &middot; Atomic Undo</span>
+              <span class="lang-th">คำนวณแม่นยำทุกสตางค์ &middot; ยกเลิกรอบล่าสุดได้</span>
+            </span>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-badge warning" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8"></path>
+                <path d="M17 7h4v4"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Debt Crusher &amp; DSR Guardrail</span>
+              <span class="lang-th">แผนปลดหนี้ Snowball/Avalanche และ DSR</span>
+            </h3>
+            <p>
+              <span class="lang-en">Compare Minimum Baseline, Snowball, and Avalanche curves across Reducing-Balance and Flat-Rate user-entered debts, follow the Monthly Attack Plan, and test purchases with the Before-You-Buy DSR checker.</span>
+              <span class="lang-th">เปรียบเทียบกราฟจ่ายขั้นต่ำ Snowball และ Avalanche แยกประเภทดอกเบี้ยลดต้นลดดอกและคงที่อย่างแม่นยำ พร้อมฟีเจอร์เช็ก DSR ก่อนตัดสินใจซื้อ</span>
+            </p>
+            <span class="card-tag">
+              <span class="lang-en">Reducing-Balance &amp; Flat-Rate Accurate</span>
+              <span class="lang-th">แยกดอกเบี้ยลดต้นลดดอกและดอกเบี้ยคงที่ถูกต้อง</span>
+            </span>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-badge healthy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M8 12h8M12 8v8"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Net Worth &amp; 3/6/12-Month Shield</span>
+              <span class="lang-th">งบดุลความมั่งคั่งและเกราะสำรอง 3/6/12 เดือน</span>
+            </h3>
+            <p>
+              <span class="lang-en">Organize manual asset holdings across Savings/Cash, Dividend Stocks, Mutual Funds, Gold, Real Estate, and Other with an Asset Mix donut chart, Sinking Funds, and Emergency Shield runway targets.</span>
+              <span class="lang-th">จัดหมวดหมู่สินทรัพย์ที่บันทึกเอง 6 ประเภทพร้อมกราฟโดนัทสัดส่วน ติดตามกองทุนรายจ่ายอนาคต และเป้าหมายเงินสำรองฉุกเฉิน 3, 6 หรือ 12 เดือน</span>
+            </p>
+            <span class="card-tag">
+              <span class="lang-en">6 Asset Categories &middot; 7 ISO-4217 Currencies</span>
+              <span class="lang-th">6 หมวดสินทรัพย์ &middot; รองรับ 7 สกุลเงินหลัก</span>
+            </span>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"></path>
+                <path d="M7 12h10"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">On-Device Slip OCR &amp; Voice Capture</span>
+              <span class="lang-th">สแกนสลิปบนเครื่องและจดด้วยเสียง</span>
+            </h3>
+            <p>
+              <span class="lang-en">Pick Thai and international transfer slips via the native OS Photo Picker with on-device OCR and zero restricted storage or SMS permissions, or log expenses quickly with tap-to-speak Voice Capture.</span>
+              <span class="lang-th">อ่านสลิปโอนเงินไทยและต่างประเทศแบบออฟไลน์บนเครื่องผ่าน OS Photo Picker โดยไม่ขอสิทธิ์อ่าน SMS หรือคลังภาพทั้งหมด พร้อมรองรับการจดรายการด้วยเสียง</span>
+            </p>
+            <span class="card-tag">
+              <span class="lang-en">OS Photo Picker &middot; Zero SMS Access</span>
+              <span class="lang-th">OS Photo Picker &middot; ไม่ขอสิทธิ์อ่าน SMS</span>
+            </span>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Private SQLite WAL Vault &amp; .zip Backup</span>
+              <span class="lang-th">คลัง SQLite WAL ส่วนตัวพร้อม PIN และสำรอง .zip</span>
+            </h3>
+            <p>
+              <span class="lang-en">All data stays on your device inside an atomic SQLite WAL database with optional 4-digit PBKDF2-SHA256 PIN lock, biometric unlock (Pro), integrity-checked .zip backup/restore, and A4 PDF statements.</span>
+              <span class="lang-th">ข้อมูลทั้งหมดเก็บในฐานข้อมูล SQLite WAL บนเครื่องเท่านั้น ปกป้องด้วย PIN 4 หลัก (PBKDF2-SHA256) สำรองและกู้คืนไฟล์ .zip พร้อมตรวจความสมบูรณ์ และส่งออกงบ A4 PDF</span>
+            </p>
+            <span class="card-tag">
+              <span class="lang-en">PBKDF2-SHA256 PIN &middot; Verified Restore</span>
+              <span class="lang-th">ล็อกรหัส PBKDF2-SHA256 &middot; ตรวจความสมบูรณ์ก่อนกู้คืน</span>
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">
+            <span class="lang-en">ETHICAL ANTI-SUBSCRIPTION PRICING</span>
+            <span class="lang-th">ราคาโปร่งใส ไม่มีบังคับจ่ายรายเดือน</span>
+          </span>
+          <h2>
+            <span class="lang-en">Free forever at the core. One-Time Founder option when you want more.</span>
+            <span class="lang-th">ฟีเจอร์หลักใช้งานฟรีตลอดชีพ อัปเกรด Founder จ่ายครั้งเดียวเมื่อพร้อม</span>
+          </h2>
+          <p class="section-sub">
+            <span class="lang-en">No $100/year subscription trap. Start immediately in a full offline Guest Vault with zero ads, and choose Annual or One-Time Founder Lifetime only if you want power tools.</span>
+            <span class="lang-th">ไม่ต้องจ่ายค่าสมาชิกรายปีราคาแพง เริ่มต้นใช้งานคลังออฟไลน์ได้ทันทีโดยไม่มีโฆษณา และเลือกอัปเกรดรายปีหรือซื้อขาดตลอดชีพได้ตามต้องการ</span>
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <span class="pricing-badge">
+              <span class="lang-en">FREE FOREVER</span>
+              <span class="lang-th">ฟรีตลอดชีพ</span>
+            </span>
+            <h3>
+              <span class="lang-en">Core Free</span>
+              <span class="lang-th">Core ฟรี</span>
+            </h3>
+            <div class="price-row">
+              <span class="price-amount">$0</span>
+              <span class="price-period">
+                <span class="lang-en">Forever &middot; THB 0</span>
+                <span class="lang-th">ตลอดชีพ &middot; 0 บาท</span>
+              </span>
+            </div>
+            <p class="pricing-desc">
+              <span class="lang-en">Complete daily budgeting and offline privacy with zero ads and zero login wall.</span>
+              <span class="lang-th">ครบทุกเครื่องมือจัดการงบรายวันแบบออฟไลน์ ไม่มีโฆษณา ไม่บังคับล็อกอิน</span>
+            </p>
+            <ul class="pricing-list">
+              <li>
+                <span class="lang-en">Unlimited manual cashflow transactions</span>
+                <span class="lang-th">บันทึกรายรับ-รายจ่ายด้วยตนเองได้ไม่จำกัด</span>
+              </li>
+              <li>
+                <span class="lang-en">4-Pocket Payday Auto-Split &amp; Real Safe-to-Spend Today</span>
+                <span class="lang-th">แบ่งรายได้ 4 กระเป๋าอัตโนมัติและงบใช้ได้จริงวันนี้</span>
+              </li>
+              <li>
+                <span class="lang-en">Up to 2 active debts &amp; 2 active goals / sinking funds</span>
+                <span class="lang-th">จัดการบัญชีหนี้สูงสุด 2 รายการและเป้าหมายสูงสุด 2 รายการ</span>
+              </li>
+              <li>
+                <span class="lang-en">Single-slip on-device OCR &amp; Voice Capture</span>
+                <span class="lang-th">สแกนสลิปทีละใบแบบออฟไลน์และจดด้วยเสียง</span>
+              </li>
+              <li>
+                <span class="lang-en">4-digit PIN lock, .zip backup/restore &amp; zero ads</span>
+                <span class="lang-th">ล็อกรหัส PIN 4 หลัก สำรอง/กู้คืน .zip และไม่มีโฆษณา</span>
+              </li>
+            </ul>
+            <a class="btn btn-secondary" href="#download">
+              <span class="lang-en">Start Free Offline</span>
+              <span class="lang-th">เริ่มใช้งานฟรีทันที</span>
+            </a>
+          </article>
+
+          <article class="pricing-card">
+            <span class="pricing-badge">
+              <span class="lang-en">ANNUAL FOUNDER</span>
+              <span class="lang-th">รายปี FOUNDER</span>
+            </span>
+            <h3>
+              <span class="lang-en">Pro Annual</span>
+              <span class="lang-th">Pro รายปี</span>
+            </h3>
+            <div class="price-row">
+              <span class="price-amount">$14.99</span>
+              <span class="price-period">
+                <span class="lang-en">/ year &middot; THB 299/yr</span>
+                <span class="lang-th">/ ปี &middot; 299 บาท/ปี</span>
+              </span>
+            </div>
+            <p class="pricing-desc">
+              <span class="lang-en">Low-cost annual access to every Monetix Pro power feature, ~85% less than cloud budgeting subscriptions.</span>
+              <span class="lang-th">ปลดล็อกฟีเจอร์ Pro ครบทุกความสามารถในราคารายปีที่เข้าถึงง่าย</span>
+            </p>
+            <ul class="pricing-list">
+              <li>
+                <span class="lang-en">Everything in Core Free</span>
+                <span class="lang-th">ครบทุกฟีเจอร์ในรุ่น Core ฟรี</span>
+              </li>
+              <li>
+                <span class="lang-en">Unlimited debt accounts &amp; unlimited goals / sinking funds</span>
+                <span class="lang-th">บัญชีหนี้และเป้าหมาย/กองทุนอนาคตไม่จำกัดจำนวน</span>
+              </li>
+              <li>
+                <span class="lang-en">Multi-Slip Batch Import (up to 20 slips at once)</span>
+                <span class="lang-th">นำเข้าสลิปพร้อมกันสูงสุด 20 ใบในครั้งเดียว</span>
+              </li>
+              <li>
+                <span class="lang-en">Biometric Vault Lock (Fingerprint / Face)</span>
+                <span class="lang-th">ปลดล็อกคลังข้อมูลด้วยลายนิ้วมือหรือใบหน้า</span>
+              </li>
+              <li>
+                <span class="lang-en">Watermark-free A4 PDF statements &amp; full CSV export</span>
+                <span class="lang-th">ส่งออกงบการเงิน A4 PDF ไร้ลายน้ำและไฟล์ CSV ครบถ้วน</span>
+              </li>
+            </ul>
+            <a class="btn btn-secondary" href="#download">
+              <span class="lang-en">Unlock in App</span>
+              <span class="lang-th">ปลดล็อกในแอป</span>
+            </a>
+          </article>
+
+          <article class="pricing-card is-featured">
+            <span class="recommended-badge">
+              <span class="lang-en">FOUNDER RECOMMENDED</span>
+              <span class="lang-th">แนะนำสำหรับ FOUNDER</span>
+            </span>
+            <h3>
+              <span class="lang-en">Pro Lifetime</span>
+              <span class="lang-th">Pro ตลอดชีพ</span>
+            </h3>
+            <div class="price-row">
+              <span class="price-amount">$34.99</span>
+              <span class="price-period">
+                <span class="lang-en">One-time &middot; THB 690</span>
+                <span class="lang-th">จ่ายครั้งเดียว &middot; 690 บาท</span>
+              </span>
+            </div>
+            <p class="pricing-desc">
+              <span class="lang-en">Pay once and own every Monetix Pro unlock permanently with zero recurring subscription fee.</span>
+              <span class="lang-th">จ่ายครั้งเดียวเป็นเจ้าของฟีเจอร์ Monetix Pro ถาวร ไม่มีค่าธรรมเนียมรายเดือนหรือรายปี</span>
+            </p>
+            <ul class="pricing-list">
+              <li>
+                <span class="lang-en">One-time durable unlock &mdash; zero recurring billing</span>
+                <span class="lang-th">ปลดล็อกถาวรครั้งเดียว ไม่มีค่าบริการต่ออายุ</span>
+              </li>
+              <li>
+                <span class="lang-en">Unlimited debts, sinking funds &amp; savings goals</span>
+                <span class="lang-th">จัดการบัญชีหนี้ กองทุนอนาคต และเป้าหมายไม่จำกัด</span>
+              </li>
+              <li>
+                <span class="lang-en">Batch Slip Import (up to 20 slips) &amp; Biometric Lock</span>
+                <span class="lang-th">นำเข้าสลิปชุดใหญ่ 20 ใบและปลดล็อกชีวมิติ</span>
+              </li>
+              <li>
+                <span class="lang-en">Watermark-free A4 PDF statements &amp; full CSV export</span>
+                <span class="lang-th">ส่งออกงบการเงิน A4 PDF ไร้ลายน้ำและไฟล์ CSV</span>
+              </li>
+              <li>
+                <span class="lang-en">Instant 1-tap Restore Purchases via official Store</span>
+                <span class="lang-th">กู้คืนสิทธิ์การซื้อผ่าน Store ทางการได้ทุกเมื่อ</span>
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="#download">
+              <span class="lang-en">Get Founder Lifetime</span>
+              <span class="lang-th">เลือก Founder ตลอดชีพ</span>
+            </a>
+          </article>
+        </div>
+
+        <p class="pricing-note">
+          <span class="lang-en">Optional Monetix Pro purchases (<code>monetix_pro_lifetime</code>, <code>monetix_pro_annual</code>) and Restore Purchases are processed securely through Google Play Billing (Android) or Microsoft Store (Windows). Local prices vary by store currency and tax rules.</span>
+          <span class="lang-th">การอัปเกรด Monetix Pro (<code>monetix_pro_lifetime</code>, <code>monetix_pro_annual</code>) และการกู้คืนสิทธิ์ดำเนินการผ่าน Google Play Billing (Android) หรือ Microsoft Store (Windows) อย่างปลอดภัย</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">
+            <span class="lang-en">FREQUENTLY ASKED QUESTIONS</span>
+            <span class="lang-th">คำถามที่พบบ่อย</span>
+          </span>
+          <h2>
+            <span class="lang-en">Straight answers on privacy, math, and ownership</span>
+            <span class="lang-th">คำตอบชัดเจนเรื่องความเป็นส่วนตัว การคำนวณ และสิทธิ์การใช้งาน</span>
+          </h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-q">
+              <span class="lang-en">Does Monetix ever ask for my bank login or upload my financial records?</span>
+              <span class="lang-th">Monetix ขอเชื่อมต่อรหัสผ่านธนาคารหรืออัปโหลดข้อมูลการเงินขึ้นคลาวด์หรือไม่?</span>
+            </summary>
+            <div class="faq-a">
+              <p class="lang-en">No. Monetix is 100% offline-first. All budgets, pockets, debts, assets, and goals live locally in an SQLite WAL database (<code>monetix_vault.db3</code>) on your device. There is zero bank linking, zero mandatory account sign-in, and zero third-party ad tracking.</p>
+              <p class="lang-th">ไม่เลย Monetix ทำงานแบบออฟไลน์ 100% ข้อมูลกระเป๋าเงิน รายการเดินบัญชี หนี้สิน สินทรัพย์ และเป้าหมายทั้งหมดเก็บไว้ในฐานข้อมูล SQLite WAL (<code>monetix_vault.db3</code>) บนเครื่องของคุณเท่านั้น ไม่มีการผูกบัญชีธนาคาร ไม่บังคับสมัครสมาชิก และไม่มีโฆษณาหรือตัวติดตาม</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="lang-en">How does Real Safe-to-Spend Today differ from a regular balance?</span>
+              <span class="lang-th">ยอดใช้ได้จริงวันนี้ (Real Safe-to-Spend) ต่างจากยอดเงินคงเหลือทั่วไปอย่างไร?</span>
+            </summary>
+            <div class="faq-a">
+              <p class="lang-en">A raw bank balance can trick you into spending money already spoken for by rent, loan installments, insurance, or taxes. Monetix automatically deducts uncovered upcoming monthly bills and daily sinking-fund reserves from your flexible budget to show what is genuinely safe to spend today.</p>
+              <p class="lang-th">ยอดเงินคงเหลือรวมมักทำให้เผลอใช้เงินที่ต้องจ่ายค่าบิล ค่าผ่อน หรือประกันในอนาคต Monetix จึงหักยอดบิลรายเดือนที่ยังไม่ได้กันไว้และยอดสะสมกองทุนอนาคตรายวันออกให้อัตโนมัติ เพื่อให้เห็นงบที่ใช้ได้จริงในวันนี้</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="lang-en">What is the difference between Core Free, Pro Annual, and Founder Lifetime?</span>
+              <span class="lang-th">รุ่น Core ฟรี, Pro รายปี และ Founder ตลอดชีพ ต่างกันอย่างไร?</span>
+            </summary>
+            <div class="faq-a">
+              <p class="lang-en">Core Free gives you unlimited manual transactions, 4-Pocket Auto-Split, Safe-to-Spend, up to 2 debts, up to 2 goals, single-slip OCR, PIN lock, and local <code>.zip</code> backups forever with zero ads. Pro Annual ($14.99/yr) and Founder Lifetime ($34.99 one-time) unlock unlimited debts and goals, batch slip import (up to 20 slips), biometric lock, watermark-free A4 PDF statements, and full CSV export.</p>
+              <p class="lang-th">รุ่น Core ฟรีใช้งานบันทึกไม่จำกัด แบ่ง 4 กระเป๋า งบใช้ได้จริง หนี้สูงสุด 2 รายการ เป้าหมาย 2 รายการ สแกนสลิปทีละใบ ล็อก PIN และสำรอง .zip ได้ตลอดชีพโดยไม่มีโฆษณา ส่วน Pro รายปี (299 บาท/ปี) และ Founder ตลอดชีพ (690 บาท จ่ายครั้งเดียว) ปลดล็อกหนี้และเป้าหมายไม่จำกัด นำเข้าสลิปพร้อมกัน 20 ใบ ปลดล็อกชีวมิติ งบ A4 PDF ไร้ลายน้ำ และส่งออก CSV</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="lang-en">How do I back up or transfer my vault between Android and Windows 10/11?</span>
+              <span class="lang-th">จะสำรองข้อมูลหรือย้ายคลังข้อมูลระหว่าง Android กับ Windows 10/11 ได้อย่างไร?</span>
+            </summary>
+            <div class="faq-a">
+              <p class="lang-en">Go to Settings &rarr; Export Local <code>.zip</code> Backup to save a portable copy of your SQLite vault to your preferred folder or drive. On another device, choose Restore Backup &mdash; Monetix runs a read-only SQLite <code>PRAGMA integrity_check</code> and 7-table verification before replacing your active vault.</p>
+              <p class="lang-th">ไปที่เมนูตั้งค่า &rarr; ส่งออกไฟล์สำรอง <code>.zip</code> เพื่อเก็บสำเนาฐานข้อมูล SQLite ไว้ในโฟลเดอร์หรือไดรฟ์ส่วนตัวของคุณ เมื่อต้องการย้ายเครื่องให้เลือกกู้คืนไฟล์สำรอง โดยแอปจะตรวจสอบความสมบูรณ์ด้วย <code>PRAGMA integrity_check</code> และโครงสร้างครบ 7 ตารางก่อนนำเข้าเสมอ</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="lang-en">How do Slip OCR and optional BYOK Gemini summaries protect my privacy?</span>
+              <span class="lang-th">การสแกนสลิป OCR และฟีเจอร์สรุปด้วย BYOK Gemini ปกป้องความเป็นส่วนตัวอย่างไร?</span>
+            </summary>
+            <div class="faq-a">
+              <p class="lang-en">Slip OCR runs on-device first using Android MLKit or Apple Vision via the OS Photo Picker &mdash; Monetix never requests full gallery or SMS permissions. Optional Bring-Your-Own-Key (BYOK) Gemini educational summaries are disabled by default and only contact Google's API if you enter your own API key and opt in.</p>
+              <p class="lang-th">การอ่านสลิปทำงานออฟไลน์บนเครื่องเป็นหลักผ่าน OS Photo Picker โดยไม่ขอสิทธิ์อ่านคลังภาพทั้งหมดหรือ SMS ส่วนฟีเจอร์สรุปด้วย Gemini AI (BYOK) ปิดเป็นค่าเริ่มต้น และทำงานเฉพาะเมื่อคุณกรอก API Key ของตนเองและกดเปิดอนุญาตเท่านั้น</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="lang-en">Does Monetix provide loans, money transfers, brokerage, or financial advice?</span>
+              <span class="lang-th">Monetix ให้บริการกู้เงิน โอนเงิน นายหน้าหลักทรัพย์ หรือคำแนะนำการลงทุนหรือไม่?</span>
+            </summary>
+            <div class="faq-a">
+              <p class="lang-en">No. Monetix is strictly a personal budgeting calculator, manual balance-sheet tracker, and educational debt payoff simulator driven solely by figures you enter yourself. It does not move money, originate credit, broker securities, or provide licensed financial or tax advice.</p>
+              <p class="lang-th">ไม่ให้บริการดังกล่าว Monetix เป็นเครื่องมือคำนวณงบประมาณส่วนบุคคล บันทึกงบดุลด้วยตนเอง และจำลองแผนปลดหนี้เพื่อการศึกษาจากตัวเลขที่ผู้ใช้กรอกเท่านั้น ไม่รับโอนเงิน ไม่จัดหาเงินทุน ไม่เป็นนายหน้าหลักทรัพย์ และไม่ใช่คำปรึกษาทางการเงินหรือภาษีภายใต้การกำกับดูแล</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">PRIVACY &amp; PDPA POLICY &middot; v1.4.2</span>
+          <h2>Privacy Policy &amp; Data Protection (EN / TH)</h2>
+          <p class="section-sub">
+            <strong>Developer:</strong> Praxis AI Labs &nbsp;|&nbsp;
+            <strong>Suite:</strong> <code>praxis-wealth</code> &nbsp;|&nbsp;
+            <strong>Effective Date:</strong> January 1, 2027 (1 มกราคม 2570)
+          </p>
+        </div>
+
+        <div class="anchor-pills">
+          <a class="anchor-pill" href="#en">English Policy (#en)</a>
+          <a class="anchor-pill" href="#th">นโยบายภาษาไทย (#th)</a>
+          <a class="anchor-pill" href="./privacy.html">Standalone Policy Page (privacy.html)</a>
+        </div>
+
+        <div class="policy-stack">
+          <article class="policy-card" id="en">
+            <h2>English &mdash; Privacy &amp; Data Protection Policy (v1.4.2)</h2>
+            <div class="callout healthy">
+              <p><strong>Offline-First Guarantee:</strong> Monetix (<code>com.praxiswealth.monetix</code> / Microsoft Store ID <code>9N0VSNBC2WC4</code>) operates as a 100% offline local financial vault. Praxis AI Labs does not collect, sell, rent, or transmit your personal financial records, transactions, debt balances, assets, goals, or receipt images to any developer-operated server.</p>
+            </div>
+
+            <h3>1. Local On-Device Storage (SQLite WAL Vault)</h3>
+            <p>All budgets, 4-pocket balances, transactions, debt payoff simulations, assets, sinking funds, and optional 4-digit PIN hashes (PBKDF2-SHA256) are stored strictly on your device inside Monetix's private sandboxed SQLite WAL database (<code>monetix_vault.db3</code>). On Android, Auto Backup is explicitly disabled (<code>android:allowBackup="false"</code>) to prevent unintended cloud copies of your financial vault.</p>
+
+            <h3>2. Bank Slip &amp; Receipt OCR (On-Device First &amp; PDPA Opt-In)</h3>
+            <ul>
+              <li><strong>OS Photo Picker Only:</strong> Monetix uses the native OS Photo Picker (<code>MediaPicker</code>) so you grant one-time access solely to the exact image(s) you choose. Monetix never requests <code>READ_MEDIA_IMAGES</code>, <code>READ_SMS</code>, or <code>READ_CONTACTS</code>.</li>
+              <li><strong>On-Device OCR Primary:</strong> Slip text extraction runs locally on your device via Android MLKit Text Recognition or Apple Vision. Compressed receipt thumbnails remain solely in your device's private app storage.</li>
+              <li><strong>Optional BYOK Gemini Summaries:</strong> Cloud AI processing is strictly <strong>disabled by default</strong>. Only if you manually enter your own Google Gemini API key and explicitly toggle opt-in consent will Monetix send a request directly from your device to Google's Gemini API. Praxis AI Labs never sees, logs, or retains your API key or prompts.</li>
+            </ul>
+
+            <h3>3. Tap-Time Permissions (Microphone &amp; Local Notifications)</h3>
+            <ul>
+              <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Requested strictly when you tap the Voice Quick Capture microphone button to transcribe short expense phrases. Audio is never recorded or stored by Praxis AI Labs.</li>
+              <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Requested strictly if you toggle on local payday or bill due-date reminders. Reminders are scheduled locally on your device without restricted exact-alarm permissions.</li>
+            </ul>
+
+            <h3>4. Monetix Pro In-App Purchases &amp; Store Billing</h3>
+            <p>Optional upgrades (<code>monetix_pro_lifetime</code> durable and <code>monetix_pro_annual</code> subscription) and user-triggered Restore Purchases are processed exclusively through <strong>Google Play Billing (v8)</strong> on Android, <strong>Microsoft Store (<code>StoreContext</code>)</strong> on Windows 10/11, or the <strong>Apple App Store</strong> on Apple platforms. Monetix does not process or store credit card or payment account numbers.</p>
+
+            <h3>5. Data Deletion, Portability &amp; Local .zip Backup</h3>
+            <p>You retain full control of your local vault at all times: export or restore integrity-checked local <code>.zip</code> backups, wipe all local data in two steps via <strong>Settings &rarr; Start Fresh (Clear Sample Data)</strong>, or uninstall Monetix to permanently delete <code>monetix_vault.db3</code> and cached receipt thumbnails from your device.</p>
+
+            <div class="callout warn">
+              <p><strong>Educational Non-Advisory Disclaimer:</strong> Monetix provides deterministic personal budgeting math and general educational summaries solely from user-entered figures. Monetix does not link bank accounts, transfer funds, originate credit, offer brokerage/securities trading, or provide licensed financial, investment, or tax advice under BOT, SEC, or store financial-services regulations.</p>
+            </div>
+
+            <h3>6. Contact</h3>
+            <p>For privacy inquiries, PDPA requests, or support regarding Monetix (<code>praxis-wealth</code>):<br />
+            <strong>Praxis AI Labs</strong> &mdash; Email: <a href="mailto:contact.praxisailabs@gmail.com">contact.praxisailabs@gmail.com</a></p>
+          </article>
+
+          <article class="policy-card" id="th">
+            <h2>ภาษาไทย &mdash; นโยบายความเป็นส่วนตัวและคุ้มครองข้อมูลส่วนบุคคล (PDPA &middot; v1.4.2)</h2>
+            <div class="callout healthy">
+              <p><strong>หลักการทำงานแบบออฟไลน์ 100%:</strong> แอป Monetix (<code>com.praxiswealth.monetix</code> / Microsoft Store ID <code>9N0VSNBC2WC4</code>) ทำงานเป็นคลังข้อมูลการเงินส่วนตัวในเครื่อง (Offline-First Vault) โดย Praxis AI Labs ไม่เก็บ ไม่ขาย ไม่ติดตาม และไม่ส่งข้อมูลธุรกรรม บัญชีหนี้สิน สินทรัพย์ เป้าหมาย หรือภาพสลิปของคุณไปยังเซิร์ฟเวอร์ของผู้พัฒนา</p>
+            </div>
+
+            <h3>1. การจัดเก็บข้อมูลเฉพาะในอุปกรณ์ (Local SQLite WAL Vault)</h3>
+            <p>ข้อมูลกระเป๋าเงิน 4 ใบ รายรับ-รายจ่าย แผนปลดหนี้ สินทรัพย์ กองทุนรายจ่ายอนาคต และรหัส PIN 4 หลัก (เข้ารหัส PBKDF2-SHA256) ถูกจัดเก็บเฉพาะในพื้นที่ส่วนตัวของแอป (<code>monetix_vault.db3</code>) บนเครื่องของคุณเท่านั้น โดยบน Android ปิดระบบสำรองข้อมูลคลาวด์อัตโนมัติอย่างชัดเจน (<code>android:allowBackup="false"</code>) เพื่อป้องกันข้อมูลรั่วไหลโดยไม่ได้ตั้งใจ</p>
+
+            <h3>2. การอ่านสลิปโอนเงินและการปฏิบัติตาม PDPA</h3>
+            <ul>
+              <li><strong>ใช้ตัวเลือกรูปภาพของระบบเท่านั้น (OS Photo Picker):</strong> แอปเข้าถึงเฉพาะภาพสลิปที่คุณกดเลือกแต่ละครั้ง ไม่ขอสิทธิ์ <code>READ_MEDIA_IMAGES</code>, <code>READ_SMS</code> หรือ <code>READ_CONTACTS</code></li>
+              <li><strong>ประมวลผล OCR บนเครื่องเป็นหลัก:</strong> การอ่านข้อความจากสลิปทำงานแบบออฟไลน์บนอุปกรณ์ด้วย Android MLKit Text Recognition หรือ Apple Vision และเก็บภาพย่อไว้ในพื้นที่ส่วนตัวของแอปเท่านั้น</li>
+              <li><strong>ตัวเลือก BYOK Gemini AI (Opt-In):</strong> ปิดเป็นค่าเริ่มต้น ระบบจะส่งคำขอไปยัง Google Gemini API โดยตรงจากเครื่องของคุณเฉพาะเมื่อคุณกรอก API Key ของตนเองและกดเปิดอนุญาตด้วยตนเอง ผู้พัฒนาไม่สามารถมองเห็น บันทึก หรือเข้าถึงคีย์และข้อมูลของคุณได้</li>
+            </ul>
+
+            <h3>3. สิทธิ์ที่ขอเฉพาะเมื่อกดใช้งาน</h3>
+            <ul>
+              <li><strong>ไมโครโฟน (<code>RECORD_AUDIO</code>):</strong> ขอสิทธิ์เฉพาะเมื่อคุณกดปุ่มไมโครโฟนเพื่อจดรายการด้วยเสียง ไม่มีการบันทึกไฟล์เสียงเก็บไว้โดยผู้พัฒนา</li>
+              <li><strong>การแจ้งเตือน (<code>POST_NOTIFICATIONS</code>):</strong> ขอสิทธิ์เฉพาะเมื่อคุณเปิดแจ้งเตือนวันรับรายได้หรือวันครบกำหนดชำระบิล โดยตั้งเวลาแจ้งเตือนภายในเครื่องของคุณเอง</li>
+            </ul>
+
+            <h3>4. การซื้อภายในแอป (Monetix Pro) ผ่านระบบ Store ทางการ</h3>
+            <p>การอัปเกรดเสริม (<code>monetix_pro_lifetime</code> แบบซื้อขาด และ <code>monetix_pro_annual</code> แบบรายปี) และการกู้คืนสิทธิ์การซื้อดำเนินการผ่าน <strong>Google Play Billing (v8)</strong> บน Android, <strong>Microsoft Store (<code>StoreContext</code>)</strong> บน Windows 10/11 หรือ <strong>Apple App Store</strong> โดยตรง แอปไม่เก็บข้อมูลบัตรเครดิตหรือบัญชีชำระเงินใดๆ</p>
+
+            <h3>5. สิทธิในการลบข้อมูลและการสำรองไฟล์ .zip</h3>
+            <p>คุณสามารถควบคุมข้อมูลทั้งหมดได้เองทุกเมื่อ ทั้งการส่งออกและกู้คืนไฟล์สำรอง <code>.zip</code> ภายในเครื่อง (พร้อมตรวจสอบความสมบูรณ์ SQLite), ล้างข้อมูลทั้งหมดแบบยืนยัน 2 ขั้นตอนผ่าน <strong>ตั้งค่า &rarr; เริ่มต้นใหม่ (ล้างข้อมูลตัวอย่าง)</strong> หรือถอนการติดตั้งแอปเพื่อลบไฟล์ <code>monetix_vault.db3</code> และภาพสลิปอย่างถาวร</p>
+
+            <div class="callout warn">
+              <p><strong>ข้อจำกัดความรับผิดเพื่อการศึกษา:</strong> Monetix ให้บริการคำนวณงบประมาณส่วนบุคคลและสรุปข้อมูลเพื่อการศึกษาจากตัวเลขที่ผู้ใช้บันทึกเองเท่านั้น มิใช่บริการเชื่อมต่อธนาคาร โอนเงิน จัดหาเงินทุน นายหน้าซื้อขายหลักทรัพย์ หรือคำแนะนำทางการเงินและภาษีภายใต้การกำกับดูแลของ ธปท. หรือ ก.ล.ต.</p>
+            </div>
+
+            <h3>6. ช่องทางติดต่อผู้พัฒนา</h3>
+            <p><strong>Praxis AI Labs</strong> (ชุดผลิตภัณฑ์ <code>praxis-wealth</code>)<br />
+            อีเมล: <a href="mailto:contact.praxisailabs@gmail.com">contact.praxisailabs@gmail.com</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2027 Praxis AI Labs &middot; Monetix (praxis-wealth)</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://play.google.com/store/apps/details?id=com.praxiswealth.monetix" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="https://apps.microsoft.com/detail/9N0VSNBC2WC4" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:contact.praxisailabs@gmail.com">contact.praxisailabs@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
